@@ -1,0 +1,26 @@
+# Local environment configuration
+.env
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Airflow runtime artifacts
+logs/*
+!logs/.gitkeep
+
+# Locally generated ELT data
+data/raw/*
+!data/raw/.gitkeep
+warehouse/*
+!warehouse/.gitkeep
+!warehouse/.gitignore
+
+# dbt runtime artifacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml

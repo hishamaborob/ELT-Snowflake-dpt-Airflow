@@ -1,0 +1,9 @@
+ecommerce_elt:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # Override DUCKDB_PATH when dbt runs from a directory other than dbt/.
+      path: "{{ env_var('DUCKDB_PATH', '../warehouse/ecommerce.duckdb') }}"
+      schema: analytics
+      threads: 4

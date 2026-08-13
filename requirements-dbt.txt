@@ -1,0 +1,2 @@
+# Installed in /opt/airflow/dbt-venv inside the Docker image.
+dbt-duckdb==1.9.1

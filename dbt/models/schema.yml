@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Deduplicated and typed customer profiles from the local raw CSV load.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: email
+        tests: [not_null]
+
+  - name: stg_orders
+    description: One row per order line item, flattened from the nested raw order payload.
+    columns:
+      - name: order_id
+        tests: [not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: line_total
+        tests: [not_null]
+
+  - name: fct_sales_performance
+    description: Daily completed-order sales performance by currency.
+    columns:
+      - name: order_date
+        tests: [not_null]
+      - name: total_revenue
+        tests: [not_null]

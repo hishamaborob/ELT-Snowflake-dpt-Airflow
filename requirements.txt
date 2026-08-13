@@ -1,0 +1,4 @@
+# Complete dependency set for a local development environment.
+# Docker installs these two groups independently; see Dockerfile.
+-r requirements-airflow.txt
+-r requirements-dbt.txt

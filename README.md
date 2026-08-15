@@ -84,3 +84,5 @@ make validate   # Run only the read-only warehouse checks
 ```
 
 See [the phase guides](docs/) for the implementation details and architecture diagrams for each phase.
+
+For a plain-language explanation of the design choices, see [ELT, DuckDB, Snowflake, and dbt Explained](docs/elt-concepts.md).

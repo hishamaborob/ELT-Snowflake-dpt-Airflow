@@ -7,6 +7,26 @@ A fully local learning project using Apache Airflow, PostgreSQL metadata storage
 - Docker Desktop (or Docker Engine) with Docker Compose v2
 - GNU Make or the system `make` command
 
+## How it works
+
+The project turns fake e-commerce data into a trusted daily sales report, entirely on your machine.
+
+| Step | What happens | Why | Output |
+| --- | --- | --- | --- |
+| 1. Infrastructure | Docker starts Airflow and PostgreSQL; DuckDB is initialized. | Provides a local control center and warehouse. | Airflow UI, metadata database, `warehouse/ecommerce.duckdb` |
+| 2. Generate and load | Faker creates 50 customers and 100 orders; DuckDB loads their CSV and JSON files. | Supplies realistic, safe input data without external services. | `data/raw/` files and `raw.RAW_CUSTOMERS` / `raw.RAW_ORDERS` |
+| 3. Transform | dbt cleans customers, expands nested order items, and calculates sales metrics. | Converts raw source data into reporting-ready data. | Staging views and `analytics.fct_sales_performance` |
+| 4. Orchestrate | Airflow runs generation, ingestion, and dbt in sequence. | Makes the workflow repeatable and tracks each task. | `ecommerce_elt_dag` |
+| 5. Validate | Validation checks volumes, keys, dates, and revenue reconciliations. | Detects unexpected data or logic changes before results are trusted. | A pass/fail validation result |
+
+The Airflow workflow is:
+
+```text
+generate_and_upload_data → ingest_to_duckdb → run_dbt_transformations
+```
+
+The final report is `analytics.fct_sales_performance`, which shows daily completed-order revenue, order count, average order value, and currency.
+
 ## Full lifecycle
 
 Run these commands from the project root.
@@ -61,15 +81,6 @@ make help       # List every command
 make logs       # Follow scheduler and webserver logs
 make dag-test   # Run only the Airflow DAG test
 make validate   # Run only the read-only warehouse checks
-```
-
-## Pipeline flow
-
-```text
-Airflow DAG
-  generate_and_upload_data → ingest_to_duckdb → run_dbt_transformations
-
-Synthetic files → DuckDB raw tables → dbt staging views → sales fact table → validation
 ```
 
 See [the phase guides](docs/) for the implementation details and architecture diagrams for each phase.
